@@ -1,0 +1,6 @@
+# Created when students run the lab
+data/generated/
+warehouse/
+metastore_db/
+derby.log
+spark-warehouse/
