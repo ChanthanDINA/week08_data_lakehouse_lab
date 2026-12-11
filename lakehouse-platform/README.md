@@ -1,5 +1,12 @@
 # Open-Source Data Lakehouse Platform
 
+> **Students:** follow the step-by-step [Part 2 – Platform Lab guide](../student/PLATFORM_LAB_GUIDE.md).
+> This README is the technical reference for the platform.
+>
+> The lab's root `compose.yaml` includes this file, so `docker compose up -d --build --wait` from the
+> repository root starts this platform together with the Part 1 lab container. Running compose in
+> this folder still works and manages the same `lakehouse` project.
+
 An end-to-end lakehouse built only from open-source components. It covers ingestion,
 object storage, open table format, a versioned catalog, SQL serving, BI, and
 governance (catalog, classification, lineage, data quality and access control).

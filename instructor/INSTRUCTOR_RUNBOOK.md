@@ -15,24 +15,25 @@ This is a deliberately small, single-node implementation for teaching. It demons
 
 1. Test on a representative 8 GB laptop.
 2. Install Docker Desktop and ensure Docker has at least 4 GB memory available.
-3. Build the image: `docker compose build`.
-4. Start once, generate data, and run `bash /workspace/scripts/run_lab.sh`.
+3. Create `lakehouse-platform/.env` from `.env.example` (the root `compose.yaml` needs it), then build only the Part 1 image: `docker compose build lakehouse-lab`. A plain `docker compose build` would also build all Part 2 images.
+4. Start once and follow Steps 4–12 of the student guide (generate data, `bash /workspace/scripts/run_lab.sh`, `bash /workspace/scripts/run_queries.sh`, time travel).
 5. Confirm expected counts: Bronze transactions = 1,205; Silver transactions = 1,200; customers = 80.
 6. Keep a known-good copy of the generated `warehouse` directory as a fallback.
 7. Ask teams to nominate one laptop as the execution host.
 
 ### Three-hour agenda
 
-| Time | Segment | Instructor action |
+The agenda follows the stages and steps of [student/STUDENT_LAB_GUIDE.md](../student/STUDENT_LAB_GUIDE.md).
+
+| Time | Student guide section | Instructor action |
 |---|---|---|
-| 00:00–00:10 | Briefing | Explain business scenario, roles and target architecture |
-| 00:10–00:30 | Environment | Help teams start Docker and generate data |
-| 00:30–01:15 | Build | Teams run Spark + Iceberg pipeline |
-| 01:15–01:25 | Break / checkpoint | Confirm row counts and resolve blockers |
-| 01:25–02:00 | Analytics | Teams run SQL questions and interpret results |
-| 02:00–02:25 | Iceberg metadata | Inspect snapshots/history/files |
-| 02:25–02:50 | Team demos | 2-minute demo per team; adapt to class size |
-| 02:50–03:00 | Wrap-up | Connect lab to production architecture and collect evidence |
+| 00:00–00:15 | Before you start: concepts | Tell the warehouse → lake → lakehouse story, walk through the comparison table, assign roles |
+| 00:15–00:35 | Stage A – Set up (Steps 1–5) | Help teams start Docker and open the container shell |
+| 00:35–01:15 | Stage B – Build (Steps 6–8) | Teams generate data and run the Spark + Iceberg pipeline |
+| 01:15–01:25 | Break / checkpoint | Confirm row counts (1,205 / 1,200 / 80) and resolve blockers |
+| 01:25–02:00 | Stage C – Analyze (Steps 9–10) | Teams run the queries and interpret results |
+| 02:00–02:25 | Stage D – Iceberg (Steps 11–12) | Teams inspect snapshots and do the time-travel rollback |
+| 02:25–03:00 | Stage E – Submit (Steps 13–14) | 2-minute demo per team; connect to production architecture; collect evidence |
 
 ### Instructor explanation
 
@@ -54,6 +55,9 @@ This is a deliberately small, single-node implementation for teaching. It demons
 | Customer rows | 80 |
 | Product rows | 4 |
 | Duplicate transaction IDs removed | 5 |
+| Gold daily / city summary rows | 62 / 10 |
+| Q1 status counts (SUCCESS / PENDING / FAILED) | 728 / 240 / 232 |
+| Time travel (Step 12): after delete → past version → after rollback | 960 → 1,200 → 1,200 |
 
 ### Answer guide
 
@@ -84,4 +88,4 @@ This is a deliberately small, single-node implementation for teaching. It demons
 
 ### Scope boundary
 
-Do not attempt to add Kafka, Trino, Airflow, MinIO/SeaweedFS or a dashboard during this 3-hour session. Present them as next-stage architecture components. A second lab can extend the same data model to S3-compatible storage, Trino and orchestration.
+Do not attempt to add Kafka, Trino, Airflow, MinIO/SeaweedFS or a dashboard during this 3-hour session. Present them as next-stage architecture components. The optional [Part 2 – Platform Lab](../student/PLATFORM_LAB_GUIDE.md) covers them after class on laptops with 16 GB or more.

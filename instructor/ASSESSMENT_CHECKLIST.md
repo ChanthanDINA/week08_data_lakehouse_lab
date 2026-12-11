@@ -13,6 +13,8 @@ Team: ____________________  Date: ____________________
 | Team runs at least three analytical queries | | |
 | Team groups currency separately | | |
 | Team inspects Iceberg metadata | | |
+| Team demonstrates time travel and rollback (1200 → 960 → 1200) | | |
+| Team explains warehouse vs lake vs lakehouse | | |
 | Team identifies production gaps | | |
 
 Score:

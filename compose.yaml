@@ -1,4 +1,27 @@
+# =============================================================================
+# Week 8 Data Lakehouse Lab - ONE compose file for everything
+#
+#   docker compose up -d --build --wait     start all applications (Part 1 + Part 2)
+#   docker compose up -d --build lakehouse-lab   start only the Part 1 lab container
+#   docker compose stop                      stop everything, keep data
+#   docker compose down                      remove containers, keep data volumes
+#
+# Before the first start, create the platform settings file:
+#   Copy-Item lakehouse-platform\.env.example lakehouse-platform\.env   (PowerShell)
+#   cp lakehouse-platform/.env.example lakehouse-platform/.env          (macOS/Linux)
+# =============================================================================
+
+# Same project name as lakehouse-platform/docker-compose.yml, so running compose
+# from either folder manages the same containers and data volumes.
+name: lakehouse
+
+include:
+  # Part 2: MinIO, Nessie, Spark, Trino, Airflow, Superset, OpenMetadata, ...
+  - path: lakehouse-platform/docker-compose.yml
+    env_file: lakehouse-platform/.env
+
 services:
+  # Part 1: single Spark + Iceberg container used from the terminal (no web UI)
   lakehouse-lab:
     build:
       context: .

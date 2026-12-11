@@ -1,86 +1,119 @@
 # Week 8 – Enterprise Data Lakehouse Lab
 
-**Duration:** 3 hours  
-**Team size:** 3–4 students  
-**Hardware:** 8 GB RAM per laptop  
-**Platform:** Docker Desktop + one lightweight Spark container per team
+Build a data lakehouse step by step: load raw files, clean them into trusted tables,
+answer business questions with SQL, and use Apache Iceberg to travel back in time.
 
-> **Students:** start with the step-by-step guide in [student/STUDENT_LAB_GUIDE.md](student/STUDENT_LAB_GUIDE.md).
-> It explains why lakehouses matter, compares data warehouse / data lake / data lakehouse, and walks through setup with checkpoints.
+## Start here
 
-## What students build
+This lab has **two parts**. Both are started from **this folder** with **one `compose.yaml`**.
 
-A local, single-node lakehouse using:
-- Apache Spark 3.5.6 (local mode) for ingestion and transformation
-- Apache Iceberg 1.9.1 for managed analytical tables, snapshots and schema evolution
-- Parquet as the columnar data-file format
-- A local HadoopCatalog warehouse on the laptop filesystem
+| | **Part 1 – Core Lab** | **Part 2 – Platform Lab** |
+|---|---|---|
+| Status | **Required**, done in class | Optional, after class |
+| Time | 3 hours | 2–3 hours (plus a 20–40 min first build) |
+| Laptop | 8 GB RAM (Docker: 4 GB) | 16 GB RAM (Docker: 12 GB) |
+| How you work | **Terminal only**, no web pages | **Browser tools**: Airflow, MinIO, Trino, Superset, OpenMetadata |
+| Start command | `docker compose up -d --build lakehouse-lab` | `docker compose up -d --build --wait` (starts **all** applications) |
+| Guide | 👉 [student/STUDENT_LAB_GUIDE.md](student/STUDENT_LAB_GUIDE.md) | 👉 [student/PLATFORM_LAB_GUIDE.md](student/PLATFORM_LAB_GUIDE.md) |
 
-This is deliberately a **resource-conscious teaching environment**, not a production deployment. The local warehouse stands in for an object-storage-backed lake. In production, the same architectural concepts are commonly deployed with S3-compatible object storage, a shared catalog, distributed compute, access controls, monitoring and orchestration.
+**Not sure? Start with Part 1.** Part 2 shows the same ideas with production-style tools.
 
-## Quick start (instructor should test before class)
+> **"I ran `docker compose up` but no web page opens."** Part 1 has no web interface. The browser
+> tools are in Part 2, and each page opens only once its service is **healthy**: use `--wait`, or
+> check with `docker compose ps`.
 
-1. Install Docker Desktop and allocate at least 4 GB to Docker; close memory-heavy applications.
-2. Clone the repository (or extract the ZIP).
-3. Open PowerShell/Terminal in the `week08_data_lakehouse_lab` folder (the one containing `compose.yaml`).
-4. Run:
+## First-time setup (both parts)
 
-```powershell
-docker compose up -d --build
-docker compose exec lakehouse-lab bash
+1. Install and start **Docker Desktop**.
+2. Open a terminal in this folder (the one containing `compose.yaml`).
+3. Create the settings file. Docker needs it for both parts:
+
+   ```bash
+   # Windows PowerShell
+   Copy-Item lakehouse-platform\.env.example lakehouse-platform\.env
+   # macOS / Linux
+   cp lakehouse-platform/.env.example lakehouse-platform/.env
+   ```
+
+4. Continue with the guide for your part.
+
+## What you will learn
+
+- Why companies moved from **data warehouses** to **data lakes** to **data lakehouses**
+- The **Bronze → Silver → Gold** layers: raw data, cleaned data, business-ready data
+- How a **table format** (Apache Iceberg) turns files into reliable tables with snapshots and time travel
+- How a **processing engine** (Spark) and a **query engine** (Spark SQL / Trino) use those tables
+- In Part 2: orchestration, dashboards, data quality, access control and lineage
+
+## All applications
+
+| Application | Part | Address | Login (from `lakehouse-platform/.env`) |
+|---|---|---|---|
+| Lab container (Spark + Iceberg) | 1 | terminal: `docker compose exec lakehouse-lab bash` | – |
+| Airflow (pipelines) | 2 | http://localhost:18080 | `AIRFLOW_ADMIN_USER` / `AIRFLOW_ADMIN_PASSWORD` |
+| MinIO (object storage) | 2 | http://localhost:19001 | `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` |
+| Trino (SQL engine) | 2 | terminal, see Part 2 Step 8 | `analyst` / `TRINO_ANALYST_PASSWORD` |
+| Superset (dashboards) | 2 | http://localhost:18088/superset/dashboard/retail-banking/ | `SUPERSET_ADMIN_USER` / `SUPERSET_ADMIN_PASSWORD` |
+| OpenMetadata (catalog, lineage) | 2 | http://localhost:18585 | `admin@open-metadata.org` / `admin` |
+| Spark UI | 2 | http://localhost:14040 | – |
+| Nessie (catalog API) | 2 | http://localhost:19120/api/v2/trees | – |
+
+## Quick reference
+
+Run from this folder. 🐳 = run inside the lab container shell.
+
+| Task | Command |
+|---|---|
+| Start **Part 1 only** | `docker compose up -d --build lakehouse-lab` |
+| Start **all** applications, wait until healthy | `docker compose up -d --build --wait` |
+| Show status | `docker compose ps -a` |
+| Open the lab container shell | `docker compose exec lakehouse-lab bash` |
+| Generate data 🐳 | `python /workspace/scripts/generate_data.py` |
+| Build the lakehouse 🐳 | `bash /workspace/scripts/run_lab.sh` |
+| Run the business queries 🐳 | `bash /workspace/scripts/run_queries.sh` |
+| Open a SQL prompt 🐳 | `bash /workspace/scripts/lakesql.sh` |
+| Logs of one service | `docker compose logs -f <service>` |
+| Stop everything, keep data | `docker compose stop` |
+| Remove containers, keep data | `docker compose down` |
+| Delete everything incl. Part 2 data | `docker compose down -v` |
+
+## Folder map
+
+```
+week08_data_lakehouse_lab/
+├── README.md                 ← you are here
+├── compose.yaml              ← ONE file for all applications (includes lakehouse-platform)
+├── Dockerfile                ← Part 1 lab container (Spark + Iceberg)
+├── student/
+│   ├── STUDENT_LAB_GUIDE.md  ← Part 1 guide (start here)
+│   └── PLATFORM_LAB_GUIDE.md ← Part 2 guide
+├── scripts/                  ← Part 1 scripts (generate data, build, query)
+├── data/, warehouse/         ← Part 1 generated files and Iceberg tables (created by the lab)
+├── lakehouse-platform/       ← Part 2 platform: services, pipelines, dbt, settings (.env)
+└── instructor/               ← runbook, assessment checklist, architecture notes
 ```
 
-5. Inside the container:
+## For instructors
 
-```bash
-python /workspace/scripts/generate_data.py
-bash /workspace/scripts/run_lab.sh
-```
+- Delivery plan, answer guide and rubric: [instructor/INSTRUCTOR_RUNBOOK.md](instructor/INSTRUCTOR_RUNBOOK.md)
+- Marking sheet: [instructor/ASSESSMENT_CHECKLIST.md](instructor/ASSESSMENT_CHECKLIST.md)
+- Part 1 design notes: [instructor/ARCHITECTURE_NOTES.md](instructor/ARCHITECTURE_NOTES.md)
+- Part 2 technical reference: [lakehouse-platform/README.md](lakehouse-platform/README.md) and
+  [lakehouse-platform/docs/ARCHITECTURE.md](lakehouse-platform/docs/ARCHITECTURE.md)
 
-6. Run SQL exercises with the pre-configured `spark-sql` wrapper:
+Test Part 1 on a representative 8 GB laptop before class. The first run needs internet access
+to download the Docker image and the Iceberg package from Maven Central.
 
-```bash
-bash /workspace/scripts/lakesql.sh -f /workspace/scripts/student_queries.sql
-bash /workspace/scripts/lakesql.sh            # interactive prompt
-```
+### Technical notes
 
-Or run the same queries as a Spark job:
+- `compose.yaml` uses Compose `include:` (Docker Compose v2.20 or newer) to pull in
+  `lakehouse-platform/docker-compose.yml`. Both files use the project name `lakehouse`, so running
+  compose from either folder manages the same containers and volumes.
+- Part 1 pins **Spark 3.5.6** with **`iceberg-spark-runtime-3.5_2.12:1.9.1`**, a matched pair.
+  Never upgrade only one of them.
+- The Part 1 image is pinned to `python:3.11-slim-bookworm` (Debian 12), because Debian 13 no
+  longer ships OpenJDK 17, which Spark 3.5 requires.
+- `.gitattributes` keeps `.sh` files with Linux (LF) line endings, so they run in the container
+  even when the repository is cloned on Windows.
 
-```bash
-spark-submit --master local[2] \
-  --packages org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.9.1 \
-  --conf spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions \
-  --conf spark.sql.catalog.lake=org.apache.iceberg.spark.SparkCatalog \
-  --conf spark.sql.catalog.lake.type=hadoop \
-  --conf spark.sql.catalog.lake.warehouse=file:///workspace/warehouse \
-  /workspace/scripts/run_queries.py
-```
-
-## Stop and clean up
-
-```bash
-docker compose down
-```
-
-To remove the local lab data and start over:
-
-```bash
-docker compose down
-# Delete the ./warehouse and ./data/generated directories from the host.
-```
-
-## Troubleshooting
-
-- **First run is slow:** Spark downloads the Iceberg runtime package from Maven Central. Internet access is required on first run.
-- **Container exits:** Run `docker compose logs lakehouse-lab`; check Docker Desktop memory allocation.
-- **Port conflicts:** This lab exposes no host ports.
-- **Out of memory:** Close browsers/IDEs, ensure Docker has 4 GB or more, and keep Spark at `local[2]` with a 2 GB driver heap.
-- **`$'\r': command not found`:** the `.sh` files got Windows line endings. `.gitattributes` prevents this for fresh clones; to fix an existing copy, run `sed -i 's/\r$//' /workspace/scripts/*.sh` inside the container.
-- **PowerShell path:** Run commands from the folder containing `compose.yaml`.
-- **Dataset:** `generate_data.py` creates reproducible synthetic data; it contains no real customer information.
-
-## Compatibility note
-
-The Docker image is pinned to `python:3.11-slim-bookworm` (Debian 12), because Debian 13 no longer ships OpenJDK 17, which Spark 3.5 requires.
-
-The package pins Spark 3.5.6 and Iceberg runtime `iceberg-spark-runtime-3.5_2.12:1.9.1` as a matched teaching combination. Do not change only one version. Verify current supported versions before adapting this lab for a future semester.
+All data is synthetic and contains no real customer information.
