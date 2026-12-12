@@ -169,7 +169,20 @@ exactly like the local `warehouse/` folder in Part 1. Same idea, real object sto
 
 ### Step 8 – Trino: query the lakehouse with SQL 💻
 
-Open a SQL prompt as the **analyst** user (password: `TRINO_ANALYST_PASSWORD` in `.env`):
+#### Trino usernames and passwords
+
+| Username | Default password | Setting in `.env` | What this user can see |
+|---|---|---|---|
+| `analyst` | `ChangeMe-Analyst-2026` | `TRINO_ANALYST_PASSWORD` | Silver and gold, personal data masked |
+| `admin` | `ChangeMe-TrinoAdmin-2026` | `TRINO_ADMIN_PASSWORD` | Everything |
+| `pp_branch_manager` | `ChangeMe-PPManager-2026` | `TRINO_BRANCH_MANAGER_PASSWORD` | Gold tables, Phnom Penh rows only |
+
+These are the lab defaults. If you changed a password in `lakehouse-platform/.env`, use yours.
+The other accounts (`svc_dbt`, `svc_superset`, `svc_openmetadata`) are used by the tools, not by people.
+
+#### Run SQL
+
+Open a SQL prompt as the **analyst** user (password: `ChangeMe-Analyst-2026`):
 
 ```bash
 docker compose exec trino trino --server https://trino:8443 --truststore-path /certs/ca.pem --user analyst --password
@@ -193,6 +206,10 @@ quit
 - the bronze query is **denied**: analysts may not read raw data
 
 That is governance in action: the same table gives different answers depending on who asks.
+
+**Optional 🌐:** open **https://localhost:18443** (with `https`) and log in with the same username
+and password to see the queries you ran. The browser warns about the certificate, because the lab
+creates its own: choose **Advanced → Continue to localhost**.
 
 ### Step 9 – Superset: the business dashboard 🌐
 
@@ -249,7 +266,7 @@ cd ..
 
 ### Step 13 – Time travel with Trino 💻
 
-Open a SQL prompt as **admin** (password: `TRINO_ADMIN_PASSWORD`):
+Open a SQL prompt as **admin** (password: `ChangeMe-TrinoAdmin-2026`):
 
 ```bash
 docker compose exec trino trino --server https://trino:8443 --truststore-path /certs/ca.pem --user admin --password
@@ -321,6 +338,7 @@ Add to your team folder:
 | `...lakehouse-platform\.env: The system cannot find the file specified` | Do Step 3 |
 | `superset-init` shows `(unhealthy)` while starting | Harmless: it is a setup job. Wait until it shows `Exited (0)` |
 | A one-time job shows `Exited (1)` or another non-zero code | Read its log, e.g. `docker compose logs airflow-init`, then run Step 4 again |
+| Trino says `Access Denied: Invalid credentials` | Check the username and password in [Step 8](#trino-usernames-and-passwords). The password is not shown while you type |
 | Superset dashboard is empty | `lakehouse_daily` has not finished; check Airflow (Step 6) |
 | OpenMetadata shows no tables or lineage | `governance_metadata_sync` has not finished; check Airflow |
 | `lakehouse_daily` failed on its first run | Services were still starting. In Airflow, open the failed task and click **Clear** to retry |

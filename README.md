@@ -60,7 +60,7 @@ This lab has **two parts and a problem set**. All are started from **this folder
 | Lab container (Spark + Iceberg) | 1 | terminal: `docker compose exec lakehouse-lab bash` | – |
 | Airflow (pipelines) | 2 | http://localhost:18080 | `AIRFLOW_ADMIN_USER` / `AIRFLOW_ADMIN_PASSWORD` |
 | MinIO (object storage) | 2 | http://localhost:19001 | `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` |
-| Trino (SQL engine) | 2 | terminal, see Part 2 Step 8 | `analyst` / `TRINO_ANALYST_PASSWORD` |
+| Trino (SQL engine) | 2 | https://localhost:18443 (monitoring), SQL in the terminal: Part 2 Step 8 | `analyst` / `ChangeMe-Analyst-2026`, [all Trino users](student/PLATFORM_LAB_GUIDE.md#trino-usernames-and-passwords) |
 | Superset (dashboards) | 2 | http://localhost:18088/superset/dashboard/retail-banking/ | `SUPERSET_ADMIN_USER` / `SUPERSET_ADMIN_PASSWORD` |
 | OpenMetadata (catalog, lineage) | 2 | http://localhost:18585 | `admin@open-metadata.org` / `admin` |
 | Spark UI | 2 | http://localhost:14040 | – |
