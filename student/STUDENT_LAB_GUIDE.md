@@ -458,7 +458,12 @@ start again at Step 4.
 
 ---
 
-## Next: Part 2 (optional)
+## Next: Problem Set 8, then Part 2
+
+In Part 1 you ran a finished pipeline. In [Problem Set 8](../problem_set/HANDOUT.md) you write one
+yourself, and an autograder checks your work. It uses the same lab container.
+
+After that, Part 2 is optional:
 
 [Part 2 – Platform Lab](PLATFORM_LAB_GUIDE.md) builds the same kind of lakehouse with
 production-style tools you use in the browser: MinIO object storage, Airflow pipelines, Trino SQL,

@@ -5,7 +5,7 @@ answer business questions with SQL, and use Apache Iceberg to travel back in tim
 
 ## Start here
 
-This lab has **two parts**. Both are started from **this folder** with **one `compose.yaml`**.
+This lab has **two parts and a problem set**. All are started from **this folder** with **one `compose.yaml`**.
 
 | | **Part 1 – Core Lab** | **Part 2 – Platform Lab** |
 |---|---|---|
@@ -17,6 +17,14 @@ This lab has **two parts**. Both are started from **this folder** with **one `co
 | Guide | 👉 [student/STUDENT_LAB_GUIDE.md](student/STUDENT_LAB_GUIDE.md) | 👉 [student/PLATFORM_LAB_GUIDE.md](student/PLATFORM_LAB_GUIDE.md) |
 
 **Not sure? Start with Part 1.** Part 2 shows the same ideas with production-style tools.
+
+**Recommended order:**
+
+1. **Part 1** (class, guided): learn the concepts and run a lakehouse.
+2. **[Problem Set 8](problem_set/HANDOUT.md)** (homework, graded): write the pipeline yourself, check it with the
+   autograder, run a performance experiment and defend your design. It uses the Part 1 container, so
+   an 8 GB laptop is enough.
+3. **Part 2** (optional): see the same ideas on production-style tools.
 
 > **"I ran `docker compose up` but no web page opens."** Part 1 has no web interface. The browser
 > tools are in Part 2, and each page opens only once its service is **healthy**: use `--wait`, or
@@ -72,6 +80,7 @@ Run from this folder. 🐳 = run inside the lab container shell.
 | Build the lakehouse 🐳 | `bash /workspace/scripts/run_lab.sh` |
 | Run the business queries 🐳 | `bash /workspace/scripts/run_queries.sh` |
 | Open a SQL prompt 🐳 | `bash /workspace/scripts/lakesql.sh` |
+| Grade the problem set 🐳 | `bash /workspace/problem_set/grade.sh` |
 | Logs of one service | `docker compose logs -f <service>` |
 | Stop everything, keep data | `docker compose stop` |
 | Remove containers, keep data | `docker compose down` |
@@ -88,6 +97,7 @@ week08_data_lakehouse_lab/
 │   ├── STUDENT_LAB_GUIDE.md  ← Part 1 guide (start here)
 │   └── PLATFORM_LAB_GUIDE.md ← Part 2 guide
 ├── scripts/                  ← Part 1 scripts (generate data, build, query)
+├── problem_set/              ← Problem Set 8: handout, starter code, autograder, experiment
 ├── data/, warehouse/         ← Part 1 generated files and Iceberg tables (created by the lab)
 ├── lakehouse-platform/       ← Part 2 platform: services, pipelines, dbt, settings (.env)
 └── instructor/               ← runbook, assessment checklist, architecture notes
@@ -97,6 +107,7 @@ week08_data_lakehouse_lab/
 
 - Delivery plan, answer guide and rubric: [instructor/INSTRUCTOR_RUNBOOK.md](instructor/INSTRUCTOR_RUNBOOK.md)
 - Marking sheet: [instructor/ASSESSMENT_CHECKLIST.md](instructor/ASSESSMENT_CHECKLIST.md)
+- Problem set marking guide, solution and student release: [instructor/PROBLEM_SET_GUIDE.md](instructor/PROBLEM_SET_GUIDE.md)
 - Part 1 design notes: [instructor/ARCHITECTURE_NOTES.md](instructor/ARCHITECTURE_NOTES.md)
 - Part 2 technical reference: [lakehouse-platform/README.md](lakehouse-platform/README.md) and
   [lakehouse-platform/docs/ARCHITECTURE.md](lakehouse-platform/docs/ARCHITECTURE.md)

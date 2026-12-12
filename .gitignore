@@ -4,3 +4,11 @@ warehouse/
 metastore_db/
 derby.log
 spark-warehouse/
+
+# Instructor output and student submissions
+dist/
+submissions/
+__pycache__/
+
+# Passwords
+.env

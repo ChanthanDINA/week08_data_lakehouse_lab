@@ -86,6 +86,11 @@ The agenda follows the stages and steps of [student/STUDENT_LAB_GUIDE.md](../stu
 - **Iceberg class not found:** verify the package coordinate exactly matches Spark 3.5 / Scala 2.12.
 - **Port conflicts:** none expected; no host ports are published.
 
+### Homework
+
+Problem Set 8 follows this session. See [PROBLEM_SET_GUIDE.md](PROBLEM_SET_GUIDE.md) for the solution,
+the marking guide and the script that builds a student copy without solutions.
+
 ### Scope boundary
 
 Do not attempt to add Kafka, Trino, Airflow, MinIO/SeaweedFS or a dashboard during this 3-hour session. Present them as next-stage architecture components. The optional [Part 2 – Platform Lab](../student/PLATFORM_LAB_GUIDE.md) covers them after class on laptops with 16 GB or more.
