@@ -26,8 +26,14 @@ This lab has **two parts and a problem set**. All are started from **this folder
    an 8 GB laptop is enough.
 3. **Part 2** (optional): see the same ideas on production-style tools.
 
-> **"I ran `docker compose up` but no web page opens."** Part 1 has no web interface. The browser
-> tools are in Part 2, and each page opens only once its service is **healthy**: use `--wait`, or
+> **"I ran `docker compose up -d --build lakehouse-lab` but no application runs."** That is correct:
+> it starts only the Part 1 container, which has no web interface. To start **all applications**, run:
+>
+> ```bash
+> docker compose up -d --build --wait
+> ```
+>
+> Each web page opens only once its service is **healthy**. `--wait` handles that for you, or you can
 > check with `docker compose ps`.
 
 ## First-time setup (both parts)
@@ -43,7 +49,31 @@ This lab has **two parts and a problem set**. All are started from **this folder
    cp lakehouse-platform/.env.example lakehouse-platform/.env
    ```
 
-4. Continue with the guide for your part.
+4. Start the lab. **Choose one** of these commands:
+
+   ```bash
+   # Start ALL applications (Part 2): Airflow, Superset, Trino, MinIO, OpenMetadata, ... (needs ~12 GB for Docker)
+   docker compose up -d --build --wait
+
+   # Start ONLY the Part 1 lab container: terminal only, no web pages (8 GB laptop)
+   docker compose up -d --build lakehouse-lab
+   ```
+
+   | Command | What starts | Web pages? | Ready when |
+   |---|---|---|---|
+   | `docker compose up -d --build --wait` | **All 18 services** | Yes, see [All applications](#all-applications) | The command finishes (`--wait` waits until every service is healthy) |
+   | `docker compose up -d --build lakehouse-lab` | 1 container, `lakehouse-lab` | **No**, use `docker compose exec lakehouse-lab bash` | A few seconds |
+
+   The first start of all applications takes 20–40 minutes, because Docker builds the images.
+   After that it takes about 3 minutes.
+
+5. Check what is running:
+
+   ```bash
+   docker compose ps
+   ```
+
+6. Continue with the guide for your part.
 
 ## What you will learn
 
